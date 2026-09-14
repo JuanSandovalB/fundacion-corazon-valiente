@@ -170,7 +170,7 @@ export default function CursosPage() {
                   rel="noopener noreferrer"
                   className="curso-button curso-button-primary"
                 >
-                  Inscribirme por WhatsApp
+                  Inscribirme al curso
                 </a>
 
 
