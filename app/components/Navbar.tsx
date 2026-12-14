@@ -23,6 +23,7 @@ export default function Navbar() {
         <Link href="/" className="cv-editorial-brand" aria-label="Fundación Corazón Valiente, inicio" onClick={() => setOpen(false)}>
           <Image src="/images/logo.png" alt="Fundación Corazón Valiente" width={112} height={76} className="cv-editorial-logo" priority />
         </Link>
+        <Link href="/dona" className="cv-mobile-donate" onClick={() => setOpen(false)}>Dona</Link>
         <button className="cv-editorial-menu-toggle" type="button" aria-expanded={open} aria-controls="cv-editorial-navigation" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(!open)}>
           {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>

@@ -133,3 +133,209 @@ body:has(.admin-layout) .whatsapp-float {display:none;}
   .admin-layout .cms-pages {gap:6px;}
   .admin-layout .cms-pages button {padding:10px 12px;min-height:44px;}
 }
+
+/* CV PORTADA FOTOGRAFICA V4 */
+.cv-editorial-header .cv-mobile-donate { display: none; }
+.cv-editorial-header .cv-editorial-navigation .cv-editorial-donate { background: #bf1732; }
+.fcv-redesign.fcv-editorial .hero { padding: 0; background: #fff; overflow: visible; }
+.fcv-redesign.fcv-editorial .hero .hero-grid {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr);
+  width: 100%; max-width: none; min-height: clamp(540px, 45vw, 740px); margin: 0; padding: 0;
+  gap: 0; align-items: end; background: #242329;
+}
+.fcv-redesign.fcv-editorial .hero .hero-grid::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(19,14,17,.88) 0%, rgba(19,14,17,.74) 38%, rgba(19,14,17,.20) 72%, rgba(19,14,17,.05) 100%), linear-gradient(0deg, rgba(19,14,17,.38), transparent 40%);
+}
+.fcv-redesign.fcv-editorial .hero .hero-visual {
+  position: absolute; inset: 0; z-index: 0; width: 100%; max-width: none; height: 100%; min-height: 0; margin: 0;
+}
+.fcv-redesign.fcv-editorial .hero .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; overflow: hidden; }
+.fcv-redesign.fcv-editorial .hero .hero-carousel,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel { width: 100%; height: 100%; border-radius: 0; }
+.fcv-redesign.fcv-editorial .hero .hero-character { display: none; }
+.fcv-redesign.fcv-editorial .hero .hero-content {
+  position: relative; z-index: 2; width: min(100%, 850px); max-width: none; margin: 0;
+  padding: 92px 48px 80px max(32px, calc((100vw - 1240px) / 2)); text-align: left; color: #fff;
+  pointer-events: none;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content a { pointer-events: auto; }
+.fcv-redesign.fcv-editorial .hero .hero-content .eyebrow {
+  display: inline-block; background: #bf1732; color: #fff; padding: 7px 11px; border: 0;
+  border-radius: 2px; font-size: 11px; font-weight: 750; letter-spacing: .1em; line-height: 1.4;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content h1 {
+  font-size: clamp(40px, 5.1vw, 72px); color: #fff; font-weight: 800; line-height: 1.04;
+  letter-spacing: -.045em; margin: 17px 0 18px; overflow-wrap: anywhere; text-wrap: balance;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content h1 span {
+  display: block; color: #fff; font-family: inherit; font-style: normal; font-weight: 800; letter-spacing: inherit;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content > p {
+  color: #fff; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.65; max-width: 58ch; margin: 0; text-shadow: 0 1px 3px #0009;
+}
+.fcv-redesign.fcv-editorial .hero .hero-buttons { justify-content: flex-start; align-items: center; gap: 12px; margin: 24px 0 0; }
+.fcv-redesign.fcv-editorial .hero .hero-help-button { background: #bf1732; color: #fff; width: auto; min-height: 48px; padding: 0 22px; border: 1px solid #bf1732; border-radius: 4px; }
+.fcv-redesign.fcv-editorial .hero .hero-help-button:hover { background: #96132a; }
+.fcv-redesign.fcv-editorial .hero .hero-secondary-actions { width: auto; gap: 8px; }
+.fcv-redesign.fcv-editorial .hero .hero-small-button { color: #fff; background: #24232988; border: 1px solid #ffffffa6; width: auto; min-height: 44px; padding: 0 15px; }
+.fcv-redesign.fcv-editorial .hero .hero-small-button:hover { background: #fff; color: #242329; }
+/* Keep carousel navigation clear of the headline. */
+.fcv-redesign.fcv-editorial .hero .hero-carousel-arrow,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-prev,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-next { top: 50%; bottom: auto; transform: translateY(-50%); width: 44px; height: 44px; }
+.fcv-redesign.fcv-editorial .hero .hero-carousel-prev,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-prev { left: 12px; right: auto; }
+.fcv-redesign.fcv-editorial .hero .hero-carousel-next,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-next { right: 12px; left: auto; }
+.fcv-redesign.fcv-editorial .hero .hero-carousel-dots { bottom: 18px; }
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-pause {
+  position: absolute; top: 12px; left: 12px; right: auto; bottom: auto; transform: none;
+  width: auto; height: 36px; min-width: 72px; padding: 0 14px; background: #242329e8; color: #fff; border-radius: 20px; font-size: 12px; z-index: 5;
+}
+/* Video slides retain a separate, unobstructed playback area. */
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; }
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video)::before { display: none; }
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content { grid-column: 1; grid-row: 1; padding: 64px 30px 64px max(32px, calc((100vw - 1240px) / 2)); }
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content h1 { font-size: clamp(36px, 3.8vw, 55px); }
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-visual { position: relative; inset: auto; grid-column: 2; grid-row: 1; height: clamp(360px, 40vw, 630px); }
+.fcv-redesign.fcv-editorial .hero .cv-editorial-impact { margin: 0 auto; padding-block: 26px; }
+/* Donation page: real institutional photo, original copy and form stay in place. */
+.donation-page .donation-hero {
+  background: linear-gradient(90deg, #170d12df, #170d12a6 55%, #170d1240), url('/images/voluntarios.jpg') center 45% / cover no-repeat;
+  color: #fff; padding: clamp(56px, 8vw, 118px) max(24px, calc((100vw - 1240px) / 2));
+}
+.donation-page .donation-hero .donation-intro { margin: 0; max-width: 700px; width: 100%; text-align: left; }
+.donation-page .donation-hero .donation-intro h1 { color: #fff; font-size: clamp(36px, 5vw, 62px); line-height: 1.1; text-wrap: balance; }
+.donation-page .donation-hero .donation-intro p { color: #fff; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.65; }
+.donation-page .donation-hero .donation-intro span { color: #fff; background: #bf1732; padding: 6px 10px; display: inline-block; letter-spacing: .07em; font-size: 12px; }
+@media (max-width: 800px) {
+  .cv-editorial-header .cv-editorial-nav-inner { gap: 12px; min-height: 72px; }
+  .cv-editorial-header .cv-mobile-donate { display: inline-flex; align-items: center; justify-content: center; background: #bf1732; color: #fff; min-height: 44px; padding: 0 20px; border-radius: 4px; font-size: 14px; font-weight: 750; margin-left: auto; text-decoration: none; }
+  .cv-editorial-header .cv-editorial-menu-toggle { flex: 0 0 44px; }
+  .fcv-redesign.fcv-editorial .hero .hero-grid { min-height: max(610px, 76svh); }
+  .fcv-redesign.fcv-editorial .hero .hero-grid::before { background: linear-gradient(0deg, rgba(19,14,17,.96) 0%, rgba(19,14,17,.82) 38%, rgba(19,14,17,.45) 62%, rgba(19,14,17,.06) 100%); }
+  .fcv-redesign.fcv-editorial .hero .hero-content { width: 100%; padding: 200px 22px 64px; }
+  .fcv-redesign.fcv-editorial .hero .hero-content h1 { font-size: clamp(34px, 7.8vw, 48px); margin: 13px 0; text-wrap: pretty; }
+  .fcv-redesign.fcv-editorial .hero .hero-content > p { font-size: 15px; line-height: 1.55; }
+  .fcv-redesign.fcv-editorial .hero .hero-buttons { margin-top: 18px; gap: 8px; }
+  .fcv-redesign.fcv-editorial .hero .hero-secondary-actions { flex-wrap: wrap; }
+  .fcv-redesign.fcv-editorial .hero .hero-carousel-arrow,
+  .fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-prev,
+  .fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-next { top: 24%; }
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) { display: grid; grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-visual { grid-column: 1; grid-row: 1; height: clamp(240px, 62vw, 440px); }
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content { grid-column: 1; grid-row: 2; padding: 26px 22px 34px; }
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content h1 { font-size: clamp(34px, 7.8vw, 48px); }
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-prev,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-next { top: 50%; }
+  .donation-page .donation-hero { background-image: linear-gradient(0deg,#170d12ec,#170d1288 70%,#170d1240),url('/images/voluntarios.jpg'); padding: 72px 22px 44px; }
+}
+@media (max-width: 370px) {
+  .cv-editorial-header .cv-mobile-donate { padding: 0 14px; }
+  .fcv-redesign.fcv-editorial .hero .hero-content { padding-inline: 17px; }
+  .fcv-redesign.fcv-editorial .hero .hero-content h1 { font-size: 32px; }
+}
+
+/* CV FULL BLEED V4.1 - portada fotografica */
+.fcv-redesign.fcv-editorial .hero .hero-grid,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
+  align-items: end; gap: 0; width: 100%; max-width: none;
+  min-height: calc(100vh - 77px); min-height: max(520px, calc(100svh - 77px));
+  margin: 0; padding: 0; overflow: hidden; background: #242329;
+}
+.fcv-redesign.fcv-editorial .hero .hero-grid::before,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video)::before { display: none; }
+.fcv-redesign.fcv-editorial .hero .hero-visual,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-visual {
+  position: absolute; inset: 0; grid-area: auto; z-index: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  min-height: 0; margin: 0; padding: 0;
+}
+.fcv-redesign.fcv-editorial .hero .hero-photo,
+.fcv-redesign.fcv-editorial .hero .hero-carousel,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  max-width: none; max-height: none; min-height: 0;
+  margin: 0; padding: 0; border-radius: 0; aspect-ratio: auto;
+  box-shadow: none; overflow: hidden;
+}
+.fcv-redesign.fcv-editorial .hero .hero-carousel-image,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel > img,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel > video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  object-fit: cover !important; object-position: center; z-index: 0;
+}
+.fcv-redesign.fcv-editorial .hero .hero-carousel::after,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(20,14,17,.78) 0%, rgba(20,14,17,.60) 35%, rgba(20,14,17,.15) 75%, transparent 100%),
+              linear-gradient(0deg, rgba(20,14,17,.32), transparent 45%);
+}
+.fcv-redesign.fcv-editorial .hero .hero-content,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content {
+  position: relative; z-index: 2; grid-column: 1; grid-row: 1;
+  justify-self: center; width: min(1240px, calc(100% - 128px)); max-width: none;
+  min-width: 0; margin: 0 auto; padding: 76px 0 80px;
+  text-align: left; pointer-events: none;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content h1,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content h1 {
+  max-width: min(100%, 900px); width: auto; min-width: 0;
+  font-size: clamp(40px, 5vw, 76px); line-height: 1.08; letter-spacing: -.035em;
+  overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: wrap;
+  color: white; margin: 14px 0 20px; text-shadow: 0 2px 10px #0005;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content h1 span {
+  display: block; max-width: none; font: inherit; color: #fff;
+  overflow-wrap: inherit; word-break: inherit;
+}
+.fcv-redesign.fcv-editorial .hero .hero-content > p { max-width: 58ch; color: #fff; font-size: clamp(16px, 1.4vw, 19px); }
+.fcv-redesign.fcv-editorial .hero .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+.fcv-redesign.fcv-editorial .hero .hero-secondary-actions { width: auto; display: flex; flex-wrap: wrap; }
+.fcv-redesign.fcv-editorial .hero .hero-content a { pointer-events: auto; }
+.fcv-redesign.fcv-editorial .hero .hero-carousel-arrow,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-prev,
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-next,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-prev,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-next {
+  z-index: 4; top: 50%; transform: translateY(-50%); bottom: auto;
+  width: 44px; height: 44px; color: #242329; background: #fff; opacity: 1;
+}
+.fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-pause {
+  position: absolute; z-index: 4; top: 16px; left: 16px; right: auto; bottom: auto;
+  transform: none; width: auto; min-width: 84px; height: 40px;
+  padding: 0 14px; color: #fff; background: #242329e8; opacity: 1;
+}
+.fcv-redesign.fcv-editorial .hero .cv-count,
+.fcv-redesign.fcv-editorial .hero .hero-carousel-dots { z-index: 4; }
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content { padding-bottom: 104px; }
+@media (max-width: 800px) {
+  .fcv-redesign.fcv-editorial .hero .hero-grid,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) {
+    min-height: calc(100vh - 73px); min-height: max(550px, calc(100svh - 73px));
+  }
+  .fcv-redesign.fcv-editorial .hero .hero-content,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content {
+    width: calc(100% - 40px); padding: 180px 0 64px;
+  }
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content { padding-bottom: 96px; }
+  .fcv-redesign.fcv-editorial .hero .hero-content h1,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content h1 {
+    font-size: clamp(30px, 8.2vw, 48px); letter-spacing: -.035em;
+  }
+  .fcv-redesign.fcv-editorial .hero .hero-content > p { font-size: 15px; line-height: 1.55; }
+  .fcv-redesign.fcv-editorial .hero .hero-carousel::after,
+  .fcv-redesign.fcv-editorial .hero .cv-local-carousel::after {
+    background: linear-gradient(0deg, rgba(20,14,17,.89), rgba(20,14,17,.72) 36%, rgba(20,14,17,.25) 75%, transparent);
+  }
+  .fcv-redesign.fcv-editorial .hero .hero-carousel-arrow,
+  .fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-prev,
+  .fcv-redesign.fcv-editorial .hero .cv-local-carousel .cv-next,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-prev,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-next { top: 23%; }
+  .fcv-redesign.fcv-editorial .hero .hero-secondary-actions { width: auto; }
+}

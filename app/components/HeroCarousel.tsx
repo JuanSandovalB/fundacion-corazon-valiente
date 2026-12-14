@@ -44,7 +44,7 @@ export default function HeroCarousel() {
           alt={`Actividad Fundación Corazón Valiente ${index + 1}`}
           fill
           priority={index === 0}
-          sizes="(max-width: 900px) 100vw, 50vw"
+          sizes="100vw"
           className={`hero-carousel-image ${
             index === actual ? "active" : ""
           }`}

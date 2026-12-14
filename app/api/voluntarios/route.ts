@@ -18,6 +18,55 @@ import {
 // PÚBLICO
 // ===============================
 
+// CV_RESEND_VOLUNTARIOS_V1
+async function enviarCorreosVoluntariado(id: string, correo: string): Promise<void> {
+  if (process.env.VOLUNTEER_EMAIL_ENABLED !== "true") return;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.RESEND_FROM_EMAIL?.trim();
+  const destino = process.env.VOLUNTEER_EMAIL?.trim();
+  if (!apiKey || !from || !destino) {
+    console.warn("Resend voluntariado: faltan variables de entorno.");
+    return;
+  }
+  try {
+    const mensajes = [
+      {
+        from,
+        to: [correo],
+        reply_to: destino,
+        subject: "Recibimos tu solicitud de voluntariado",
+        text: "Gracias por querer hacer parte de la Fundaci\u00f3n Coraz\u00f3n Valiente Colombia.\n\nHemos recibido tu solicitud de voluntariado. Nuestro equipo revisar\u00e1 tu registro y se pondr\u00e1 en contacto contigo.\n\nTransformamos vidas. Construimos esperanza.",
+        html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#242329"><div style="border-top:5px solid #bf1732;padding:24px 0"><h2 style="color:#bf1732">Fundaci&oacute;n Coraz&oacute;n Valiente</h2><h1>Gracias por querer hacer parte de nuestra labor</h1><p>Hemos recibido tu solicitud de voluntariado. Nuestro equipo revisar&aacute; tu registro y se pondr&aacute; en contacto contigo.</p><p style="color:#bf1732;font-weight:bold">Transformamos vidas. Construimos esperanza.</p></div></div>',
+      },
+      {
+        from,
+        to: [destino],
+        subject: "Nueva solicitud de voluntariado",
+        text: "Se ha registrado una nueva solicitud de voluntariado. Ingresa al panel administrativo de la Fundaci\u00f3n Coraz\u00f3n Valiente para consultar los detalles y gestionar la solicitud.",
+        html: '<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#242329;border-top:5px solid #bf1732;padding:24px 0"><h2 style="color:#bf1732">Fundaci&oacute;n Coraz&oacute;n Valiente</h2><h1>Nueva solicitud de voluntariado</h1><p>Ingresa al panel administrativo para consultar los detalles y gestionar la solicitud.</p></div>',
+      },
+    ];
+    const respuesta = await fetch("https://api.resend.com/emails/batch", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": `cv-voluntariado/${id}`,
+      },
+      body: JSON.stringify(mensajes),
+      signal: AbortSignal.timeout(5000),
+      cache: "no-store",
+    });
+    if (!respuesta.ok) {
+      console.warn("Resend voluntariado: HTTP", respuesta.status);
+      return;
+    }
+    console.info("Resend voluntariado: solicitud de envio aceptada.");
+  } catch {
+    console.warn("Resend voluntariado: envio no confirmado.");
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -331,6 +380,9 @@ if (departamento.length > 100) {
     await registrarSolicitudVoluntariado(
       ip
     );
+
+    // El registro ya fue guardado; un fallo de correo no lo invalida.
+    if (data?.id) await enviarCorreosVoluntariado(String(data.id), correo);
 
 
     // ===============================
