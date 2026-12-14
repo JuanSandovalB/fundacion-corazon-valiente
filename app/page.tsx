@@ -1,9 +1,14 @@
+import { EditorialImpact, EditorialEventDate } from './components/EditorialSections';
+import { FiHeart, FiCompass } from 'react-icons/fi';
+import { readPortadaText } from '@/lib/cmsPortadaTextStore';
+import { defaultPortadaText } from '@/lib/cmsPortadaText';
+import "./institutional.css";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "./components/Navbar";
-import HeroCarousel from "./components/HeroCarousel";
+import PortadaCarousel from "./components/PortadaCarousel";
 import {
   FaInstagram,
   FaFacebookF,
@@ -51,6 +56,7 @@ const acciones = [
 ];
 
 export default async function Home() {
+  const portadaText = await readPortadaText().catch(() => defaultPortadaText);
   const { data: eventos, error } = await supabaseAdmin
     .from("eventos")
     .select("*")
@@ -66,50 +72,8 @@ export default async function Home() {
 
 
   return (
-    <main>
-      <header className="site-header">
-        <div className="container navbar">
-          <a href="#inicio" className="brand" aria-label="Ir al inicio">
-            <Image
-              src="/images/logo.png"
-              alt="Logo Fundación Corazón Valiente"
-              width={190}
-              height={90}
-              priority
-              className="navbar-logo"
-            />
-          </a>
-
-          <nav className="desktop-menu" aria-label="Menú principal">
-            <a href="#inicio">Inicio</a>
-            <a href="#nosotros">Nosotros</a>
-
-            <a href="#eventos">Eventos</a>
-
-            <a href="#donar">Dona</a>
-            <a href="#voluntariado">Voluntariado</a>
-            <a href="#contacto">Contacto</a>
-            <Link href="/cursos">
-              Cursos
-            </Link>
-          </nav>
-
-          <Link
-            href="/dona"
-            className="header-action header-donate"
-          >
-            ❤️ Quiero ayudar
-          </Link>
-
-
-          <Link
-            href="/login"
-            className="header-action header-login"
-          >
-            Administrador
-          </Link>
-        </div>
-      </header>
+    <main className="fcv-redesign fcv-editorial">
+      <Navbar />
 
       <section id="inicio" className="hero">
 
@@ -125,18 +89,9 @@ export default async function Home() {
               Fundación Corazón Valiente
             </span>
 
-            <h1>
-              Un corazón valiente es el que cree que su{" "}
-              <span>
-                historia puede cambiar.
-              </span>
-            </h1>
+            <h1>{portadaText.title}{" "}<span>{portadaText.highlight}</span></h1>
 
-            <p>
-              Transformamos el dolor en fuerza y la fuerza en oportunidades. ✨
-              Impulsamos a mujeres, niños, adultos mayores, familias y comunidades
-              para que encuentren nuevas posibilidades.
-            </p>
+            <p>{portadaText.description}</p>
 
 
             {/* =========================
@@ -149,7 +104,7 @@ export default async function Home() {
                 href="#donar"
                 className="button button-primary hero-help-button"
               >
-                ❤️ Quiero ayudar
+                Quiero ayudar
               </a>
 
               <div className="hero-secondary-actions">
@@ -165,7 +120,7 @@ export default async function Home() {
                   href="#voluntariado"
                   className="hero-small-button hero-volunteer-small"
                 >
-                  🤝 Ser voluntario
+                  Ser voluntario
                 </a>
 
               </div>
@@ -182,7 +137,7 @@ export default async function Home() {
           <div className="hero-visual">
 
             <div className="hero-photo">
-              <HeroCarousel />
+              <PortadaCarousel />
             </div>
 
             <div className="hero-character character-left">
@@ -214,61 +169,7 @@ export default async function Home() {
       BARRA DE IMPACTO
   ========================== */}
 
-        <div className="container impact-bar">
-
-          <div>
-            <span>👨‍👩‍👧</span>
-
-            <p>
-              <strong>
-                Niños y niñas
-              </strong>
-
-              protegidos
-            </p>
-          </div>
-
-
-          <div>
-            <span>♡</span>
-
-            <p>
-              <strong>
-                Familias
-              </strong>
-
-              acompañadas
-            </p>
-          </div>
-
-
-          <div>
-            <span>🤲</span>
-
-            <p>
-              <strong>
-                Voluntarios
-              </strong>
-
-              comprometidos
-            </p>
-          </div>
-
-
-          <div>
-            <span>✨</span>
-
-            <p>
-              <strong>
-                Comunidades
-              </strong>
-
-              transformadas
-            </p>
-          </div>
-
-        </div>
-
+        <EditorialImpact />
       </section>
 
       <section id="nosotros" className="section about-section">
@@ -342,7 +243,12 @@ export default async function Home() {
     
 
 
-    <div className="characters-grid">
+    <div className="cv-character-intro">
+  <span className="section-kicker">Nuestros personajes</span>
+  <h2>Amelia y Valentín</h2>
+  <p>Dos personajes que nos acompañan para hablar de emociones, esperanza y cuidado.</p>
+</div>
+<div className="characters-grid">
 
       {/* =====================================
           AMELIA
@@ -400,11 +306,11 @@ export default async function Home() {
 
           <div className="character-values">
 
-            <span>💛 Esperanza</span>
-            <span>💗 Amor propio</span>
-            <span>🤝 Empatía</span>
-            <span>🌱 Resiliencia</span>
-            <span>💙 Acompañamiento</span>
+            <span>Esperanza</span>
+            <span>Amor propio</span>
+            <span>Empatía</span>
+            <span>Resiliencia</span>
+            <span>Acompañamiento</span>
 
           </div>
 
@@ -468,10 +374,10 @@ export default async function Home() {
 
           <div className="character-values">
 
-            <span>❤️ Reconocer emociones</span>
-            <span>🌬️ Respirar y calmarnos</span>
-            <span>💬 Hablar con respeto</span>
-            <span>🤝 Ser empáticos</span>
+            <span>Reconocer emociones</span>
+            <span>Respirar y calmarnos</span>
+            <span>Hablar con respeto</span>
+            <span>Ser empáticos</span>
 
           </div>
 
@@ -517,9 +423,7 @@ export default async function Home() {
 
             <article className="purpose-card mission-card">
 
-              <div className="purpose-icon">
-                ❤️
-              </div>
+              <div className="purpose-icon"><FiHeart aria-hidden="true" /></div>
 
               <span className="purpose-label">
                 Nuestra razón de ser
@@ -558,9 +462,7 @@ export default async function Home() {
 
             <article className="purpose-card vision-card">
 
-              <div className="purpose-icon">
-                ✨
-              </div>
+              <div className="purpose-icon"><FiCompass aria-hidden="true" /></div>
 
               <span className="purpose-label">
                 Hacia dónde vamos
@@ -681,7 +583,7 @@ export default async function Home() {
           <div className="section-heading">
 
             <span className="section-kicker">
-              Próximas actividades
+              Actividades y encuentros
             </span>
 
             <h2>
@@ -689,7 +591,7 @@ export default async function Home() {
             </h2>
 
             <p>
-              Conoce las actividades y espacios donde puedes participar.
+              Conoce nuestras jornadas, campañas y espacios de participación.
             </p>
 
           </div>
@@ -761,8 +663,7 @@ export default async function Home() {
                         <span className="icon-date"></span>
 
 
-                        {new Date(evento.fecha)
-                          .toLocaleDateString("es-CO")}
+                        <EditorialEventDate date={evento.fecha} />
 
 
                       </span>
@@ -915,6 +816,10 @@ export default async function Home() {
               Comparte tu tiempo, conocimientos y talento para construir
               oportunidades junto a nuestras comunidades.
             </p>
+<figure className="cv-volunteer-photo">
+  <Image src="/images/voluntarios.jpg" alt="Voluntariado de Fundación Corazón Valiente" width={640} height={480} sizes="(max-width: 800px) 100vw, 42vw" />
+  <figcaption>Voluntariado de la Fundación Corazón Valiente.</figcaption>
+</figure>
           </div>
 
           <VolunteerForm />
@@ -1050,7 +955,17 @@ export default async function Home() {
           </div>
 
 
-        </div>
+        <div>
+  <h3>Explora</h3>
+  <nav className="cv-footer-nav" aria-label="Enlaces del pie de página">
+    <Link href="/#nosotros">Nosotros</Link>
+    <Link href="/eventos">Eventos</Link>
+    <Link href="/cursos">Formación</Link>
+    <Link href="/dona">Donaciones</Link>
+    <Link href="/#voluntariado">Voluntariado</Link>
+  </nav>
+  <Link href="/login" className="cv-footer-admin">Acceso administrativo ↗</Link>
+</div></div>
 
         <div className="container footer-bottom">
           <p>

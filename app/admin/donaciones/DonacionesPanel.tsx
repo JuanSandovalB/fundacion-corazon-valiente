@@ -432,7 +432,7 @@ Rechazada
 
 
 
-<table>
+<div className="cv-admin-table-scroll" role="region" aria-label="Tabla de registros, desplazamiento horizontal" tabIndex={0}><table>
 
 
 <thead>
@@ -586,7 +586,7 @@ Gestionar
 </tbody>
 
 
-</table>
+</table></div>
 
 
 </section>

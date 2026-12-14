@@ -1,0 +1,144 @@
+/* Propuesta institucional v1 - exclusivamente pagina de inicio */
+.fcv-redesign {
+  --red: #ad464b;
+  --red-dark: #843239;
+  --navy: #233b36;
+  --cream: #f6f4ee;
+  --text: #233b36;
+  --muted: #52635d;
+  color: var(--text);
+  background: #fff;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+.fcv-redesign .container { width: min(1240px, calc(100% - 64px)); }
+.fcv-redesign section[id] { scroll-margin-top: 110px; }
+.fcv-redesign .site-header { background: rgba(255,255,255,.98); border-bottom: 1px solid #e4e9e5; box-shadow: none; }
+.fcv-redesign .navbar { min-height: 94px; gap: 18px; }
+.fcv-redesign .brand { min-width: 110px; flex-shrink: 0; }
+.fcv-redesign .navbar-logo { width: 116px; height: auto; }
+.fcv-redesign .desktop-menu { gap: clamp(12px,1.55vw,24px); font-size: 13px; font-weight: 600; }
+.fcv-redesign .desktop-menu a { white-space: nowrap; }
+.fcv-redesign .header-action { font-size: 13px; border-radius: 8px; white-space: nowrap; }
+.fcv-redesign .header-donate { background: #ad464b; color: white; }
+.fcv-redesign .header-login { background: transparent; color: #233b36; border: 1px solid #ccd6cf; }
+.fcv-redesign .hero { background: #f6f4ee; padding: 60px 0 0; overflow: hidden; }
+.fcv-redesign .hero-grid { grid-template-columns: 1fr 1.05fr; gap: clamp(24px,5vw,80px); min-height: 0; align-items: center; padding-bottom: 60px; }
+.fcv-redesign .hero-content { padding: 12px 0; }
+.fcv-redesign .hero-content .eyebrow { background: transparent; color: #843239; border: 0; padding: 0; letter-spacing: .15em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.fcv-redesign .hero-content h1 { font-size: clamp(36px,4.4vw,62px); line-height: 1.08; letter-spacing: -.045em; color: #233b36; font-weight: 750; margin: 18px 0; }
+.fcv-redesign .hero-content h1 span { color: #ad464b; }
+.fcv-redesign .hero-content > p { font-size: 17px; line-height: 1.8; color: #52635d; }
+.fcv-redesign .hero-buttons { gap: 14px; margin-top: 26px; }
+.fcv-redesign .hero-secondary-actions { gap: 9px; }
+.fcv-redesign .hero-small-button { background: transparent; border: 1px solid #b7c7be; color: #233b36; border-radius: 8px; }
+.fcv-redesign .hero-visual { position: relative; min-height: 420px; height: clamp(420px,40vw,520px); width: 100%; max-width: none; margin: 0; }
+.fcv-redesign .hero-photo { position: absolute; inset: 0; height: 100%; border-radius: 12px; box-shadow: 0 20px 55px #233b3620; }
+.fcv-redesign .hero-carousel { height: 100%; }
+.fcv-redesign .hero-character { display: none; } /* personajes conservados en su propia seccion */
+.fcv-redesign .impact-bar { background: #233b36; box-shadow: none; border-radius: 12px 12px 0 0; margin-top: 0; padding: 24px; }
+.fcv-redesign .impact-bar span { font-size: 26px; }
+.fcv-redesign .section { padding-top: clamp(56px,7vw,100px); padding-bottom: clamp(56px,7vw,100px); }
+.fcv-redesign .section h2, .fcv-redesign .social-heading h2 { letter-spacing: -.035em; color: #233b36; line-height: 1.2; }
+.fcv-redesign .section-kicker, .fcv-redesign .social-kicker { color: #843239; letter-spacing: .12em; }
+.fcv-redesign .about-section, .fcv-redesign .eventos-reales, .fcv-redesign .volunteer-section { background: white; }
+.fcv-redesign .purpose-section, .fcv-redesign .courses-home-section, .fcv-redesign .characters-section, .fcv-redesign .social-section { background: #f6f4ee; }
+.fcv-redesign .purpose-card, .fcv-redesign .course-home-card, .fcv-redesign .evento-card, .fcv-redesign .character-card, .fcv-redesign .social-card, .fcv-redesign .about-logo-card { border: 1px solid #e0e6df; border-radius: 12px; box-shadow: 0 8px 28px #233b360b; }
+.fcv-redesign .evento-card { min-width: 0; }
+.fcv-redesign .eventos-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 24px; }
+.fcv-redesign .button-primary, .fcv-redesign .evento-button { background: #ad464b; color: white; border-radius: 8px; box-shadow: none; }
+.fcv-redesign .button-primary:hover, .fcv-redesign .evento-button:hover { background: #843239; }
+.fcv-redesign .button-outline { border-color: #233b36; color: #233b36; border-radius: 8px; }
+.fcv-redesign .donation-section { background: #233b36; color: white; }
+.fcv-redesign .donation-section h2, .fcv-redesign .donation-section .section-kicker-light { color: white; }
+.fcv-redesign .donation-box { border-radius: 12px; }
+.fcv-redesign .site-footer { background: #233b36; color: white; }
+.fcv-redesign a:focus-visible, .fcv-redesign button:focus-visible { outline: 3px solid #ad464b; outline-offset: 4px; }
+@media (max-width: 1050px) {
+  .fcv-redesign .navbar { flex-wrap: wrap; justify-content: space-between; padding: 10px 0; }
+  .fcv-redesign .desktop-menu { display: flex; order: 5; width: 100%; overflow-x: auto; justify-content: flex-start; gap: 22px; }
+  .fcv-redesign .desktop-menu a { padding: 10px 0; }
+  .fcv-redesign .desktop-menu a::after { bottom: 4px; }
+  .fcv-redesign .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .fcv-redesign .hero-content { text-align: left; }
+  .fcv-redesign .hero-content > p { margin-left: 0; }
+  .fcv-redesign .hero-visual { height: clamp(300px,54vw,480px); min-height: 0; }
+  .fcv-redesign .about-grid, .fcv-redesign .donation-grid, .fcv-redesign .volunteer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  .fcv-redesign .container { width: calc(100% - 32px); }
+  .fcv-redesign .navbar { gap: 8px; min-height: 0; }
+  .fcv-redesign .navbar-logo { width: 86px; }
+  .fcv-redesign .brand { min-width: 86px; }
+  .fcv-redesign .header-action { padding: 8px 9px; min-height: 38px; font-size: 11px; }
+  .fcv-redesign .hero { padding-top: 32px; }
+  .fcv-redesign .hero-grid { padding-bottom: 30px; }
+  .fcv-redesign .hero-visual { height: 300px; }
+  .fcv-redesign .hero-photo { height: 100%; }
+  .fcv-redesign .impact-bar { grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px 12px; }
+  .fcv-redesign .impact-bar > div { border: 0; justify-content: flex-start; }
+  .fcv-redesign .impact-bar strong { font-size: 13px; }
+  .fcv-redesign section[id] { scroll-margin-top: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fcv-redesign *, .fcv-redesign *::before, .fcv-redesign *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* FCV V2 REFINAMIENTO - exclusivamente inicio */
+.fcv-redesign { --red:#bf1732; --red-dark:#98132a; --navy:#242329; --cream:#faf6f2; --text:#242329; --muted:#55515a; }
+.fcv-redesign .navbar { min-height:76px; gap:16px; }
+.fcv-redesign .navbar-logo { width:95px; height:auto; }
+.fcv-redesign .brand { min-width:95px; }
+.fcv-redesign .header-donate,.fcv-redesign .button-primary,.fcv-redesign .evento-button { background:var(--red); color:#fff; border-radius:7px; }
+.fcv-redesign .header-login { color:#4e4248; border-color:#ddd3d6; }
+.fcv-redesign .button-primary:hover,.fcv-redesign .evento-button:hover,.fcv-redesign .header-donate:hover { background:var(--red-dark); }
+.fcv-redesign .hero { background:linear-gradient(115deg,#fcf8f4,#fff); padding:38px 0 0; }
+.fcv-redesign .hero-grid { grid-template-columns: .95fr 1.05fr; gap:clamp(30px,5vw,75px); padding-bottom:38px; }
+.fcv-redesign .hero-content h1 { color:#242329; font-size:clamp(38px,4.6vw,66px); margin:14px 0 20px; line-height:1.03; }
+.fcv-redesign .hero-content h1 span { color:#bf1732; font-family:Georgia,serif; font-weight:500; }
+.fcv-redesign .hero-content .eyebrow,.fcv-redesign .section-kicker,.fcv-redesign .social-kicker { color:#a2172d; }
+.fcv-redesign .hero-content > p { margin-top:16px; color:#55515a; line-height:1.65; }
+.fcv-redesign .hero-buttons { margin-top:23px; }
+.fcv-redesign .hero-small-button { color:#4e3038; border-color:#d9c7cd; }
+.fcv-redesign .hero-visual { height:clamp(345px,33vw,470px); min-height:0; }
+.fcv-redesign .hero-photo { border-radius:16px; box-shadow:0 16px 40px #5b31331c; }
+.fcv-redesign .impact-bar { background:#702139; padding:20px; }
+.fcv-redesign .section { padding-block:clamp(44px,5vw,74px); }
+.fcv-redesign .section h2,.fcv-redesign .social-heading h2 { color:#242329; font-weight:650; }
+.fcv-redesign .about-grid { grid-template-columns: .9fr 1.1fr; gap:32px; }
+.fcv-redesign .about-logo-card { display:none; } /* original asset retained in source; avoid duplicate hero photo */
+.fcv-redesign .about-video { width:100%; }
+.fcv-redesign .about-video-player { width:100%; max-height:350px; object-fit:contain; background:#251e24; border-radius:14px; }
+.fcv-redesign .purpose-section,.fcv-redesign .courses-home-section,.fcv-redesign .characters-section,.fcv-redesign .social-section { background:#faf6f2; }
+.fcv-redesign .character-card,.fcv-redesign .purpose-card,.fcv-redesign .course-home-card,.fcv-redesign .evento-card,.fcv-redesign .social-card { border-color:#e7dce0; box-shadow:0 8px 25px #48252b09; }
+.fcv-redesign .character-image-wrapper { max-height:230px; }
+.fcv-redesign .character-card-image { max-height:210px; width:auto; object-fit:contain; }
+.fcv-redesign .character-card-content { padding:24px; }
+.fcv-redesign .purpose-card { background:white; }
+.fcv-redesign .purpose-highlight,.fcv-redesign .character-mission { border-color:var(--red); background:#fcf3f4; }
+.fcv-redesign .eventos-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:22px; margin-top:32px; }
+.fcv-redesign .eventos-grid > .evento-card:only-child { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); width:100%; max-width:950px; justify-self:center; overflow:hidden; align-items:stretch; }
+.fcv-redesign .eventos-grid > .evento-card:only-child .evento-image-container { height:100%; min-height:280px; }
+.fcv-redesign .eventos-grid > .evento-card:only-child .evento-image { width:100%; height:100%; object-fit:contain; }
+.fcv-redesign .evento-content { padding:24px; }
+.fcv-redesign .donation-section,.fcv-redesign .site-footer { background:#3d202c; }
+.fcv-redesign .donation-box h3 { color:#a2172d; font-weight:650; }
+.fcv-redesign .donation-box a[href="/dona"] { background:var(--red); color:white; display:inline-flex; padding:12px 22px; border-radius:7px; }
+.fcv-redesign .volunteer-grid { gap:40px; }
+.fcv-redesign .site-footer { padding-top:48px; }
+@media(max-width:1050px) {
+ .fcv-redesign .hero-grid { grid-template-columns:1fr; gap:24px; }
+ .fcv-redesign .hero-visual { height:clamp(280px,50vw,420px); }
+ .fcv-redesign .about-grid { grid-template-columns:1fr; }
+ .fcv-redesign .navbar { min-height:0; }
+}
+@media(max-width:650px) {
+ .fcv-redesign .hero { padding-top:24px; }
+ .fcv-redesign .hero-content h1 { font-size:clamp(34px,9vw,45px); }
+ .fcv-redesign .hero-content > p { font-size:15px; }
+ .fcv-redesign .navbar-logo { width:76px; }
+ .fcv-redesign .brand { min-width:76px; }
+ .fcv-redesign .eventos-grid > .evento-card:only-child { grid-template-columns:1fr; }
+ .fcv-redesign .eventos-grid > .evento-card:only-child .evento-image-container { min-height:0; height:235px; }
+ .fcv-redesign .character-card-content,.fcv-redesign .evento-content { padding:20px; }
+}

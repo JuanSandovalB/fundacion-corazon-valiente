@@ -1,0 +1,4 @@
+/* CV: delete action, scoped to multimedia cards. */
+.cms-media .cms-item .cms-delete-media {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;margin-top:7px;padding:9px 12px;border:1px solid #e9cbd2;border-radius:7px;background:#fff;color:#a2172d;font-size:14px;font-weight:600;}
+.cms-media .cms-item .cms-delete-media:hover:not(:disabled){background:#fff1f3;border-color:#bf1732;}
+.cms-media .cms-item .cms-delete-media:focus-visible{outline:2px solid #bf1732;outline-offset:2px;}

@@ -39,7 +39,7 @@ export default function EventosPanel({ eventosIniciales }: Props) {
           + Crear evento
         </button>
 
-        <table>
+        <div className="cv-admin-table-scroll" role="region" aria-label="Tabla de registros, desplazamiento horizontal" tabIndex={0}><table>
           <thead>
             <tr>
               <th>Título</th>
@@ -116,7 +116,7 @@ export default function EventosPanel({ eventosIniciales }: Props) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       {crear && (

@@ -471,7 +471,7 @@ export default function VoluntariosPanel({
 
 
 
-        <table>
+        <div className="cv-admin-table-scroll" role="region" aria-label="Tabla de registros, desplazamiento horizontal" tabIndex={0}><table>
 
 
 
@@ -570,7 +570,7 @@ export default function VoluntariosPanel({
 
 
 
-        </table>
+        </table></div>
 
 
 
