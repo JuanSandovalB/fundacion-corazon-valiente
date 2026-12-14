@@ -4,7 +4,7 @@ import { allowed, json, selectionInfo, saveSelection } from './store';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export async function GET(r:Request) {
-  if (!allowed(r) && !cloudAllowed(r)) return json({error:'Solo disponible en desarrollo local.'},403);
+  if (!allowed(r) && !cloudAllowed(r)) return json({error:'CMS no disponible en este entorno.'},403);
   if (!(await verificarAdministrador())) return json({error:'No autorizado.'},401);
   try { return json({items:await (cloudAllowed(r) ? cloudSelectionInfo() : selectionInfo())}); } catch { return json({error:'No se pudo leer la portada.'},500); }
 }

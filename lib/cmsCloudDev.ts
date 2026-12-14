@@ -1,11 +1,26 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
-export const CMS_BUCKET = 'cms-multimedia-dev';
-const TABLE = 'cv_cms_dev_state';
+// Vercel sets VERCEL_ENV to production or preview. No client-supplied environment selection.
+const production = process.env.VERCEL_ENV === 'production' && process.env.VERCEL === '1';
+export const CMS_BUCKET = production ? 'cms-multimedia' : 'cms-multimedia-dev';
+const TABLE = production ? 'cv_cms_state' : 'cv_cms_dev_state';
+const SAVE_COVER = production ? 'cv_cms_save_cover' : 'cv_cms_dev_save_cover';
+const RESERVE_DELETE = production ? 'cv_cms_reserve_delete' : 'cv_cms_dev_reserve_delete';
 const ID = /^[a-f0-9-]{36}--[a-zA-Z0-9_-]{1,70}\.(jpg|png|webp|mp4|webm)$/;
 export const validMediaId = (id: string) => ID.test(id);
-export function cloudEnabled() { return process.env.NODE_ENV === 'development' && process.env.CMS_MEDIA_MODE === 'cloud'; }
-export function cloudAllowed(r: Request) { return cloudEnabled() && ['localhost','127.0.0.1','[::1]'].includes(new URL(r.url).hostname); }
+export function cloudEnabled() {
+  if (process.env.CMS_MEDIA_MODE !== 'cloud') return false;
+  if (process.env.VERCEL === '1') return ['preview','production'].includes(process.env.VERCEL_ENV || '');
+  return process.env.NODE_ENV === 'development';
+}
+export function cloudAllowed(r: Request) {
+  if (!cloudEnabled()) return false;
+  const url = new URL(r.url);
+  if (process.env.VERCEL !== '1') return ['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+  const hosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL];
+  if (production) hosts.push(process.env.VERCEL_PROJECT_PRODUCTION_URL, 'fundacioncorazonvaliente.com', 'www.fundacioncorazonvaliente.com');
+  return url.protocol === 'https:' && hosts.some(h => Boolean(h) && h === url.host);
+}
 export function sameOrigin(r: Request) { return r.headers.get('origin') === new URL(r.url).origin && r.headers.get('sec-fetch-site') !== 'cross-site'; }
 export function cloudClient() {
   if (!cloudEnabled()) throw new Error('CMS cloud deshabilitado');
@@ -40,14 +55,14 @@ export async function cloudSaveSelection(input:unknown) {
   }
   if(new Set(entries.map(x=>x.id)).size!==entries.length)return false;
   const {client}=cloudClient();
-  const {data,error}=await client.rpc('cv_cms_dev_save_cover',{p_items:entries});
+  const {data,error}=await client.rpc(SAVE_COVER,{p_items:entries});
   if(error)throw new Error('No se pudo guardar la selección');
   return data===true;
 }
 export async function cloudDelete(id:string) {
   if(!validMediaId(id))return 'missing';
   const {client,bucket}=cloudClient();
-  const {data,error}=await client.rpc('cv_cms_dev_reserve_delete',{p_id:id});
+  const {data,error}=await client.rpc(RESERVE_DELETE,{p_id:id});
   if(error)throw new Error('No se pudo reservar el borrado');
   if(data!=='reserved')return data==='in-use'?'in-use':'missing';
   const {error:removeError}=await bucket.remove(['archivos/'+id]);

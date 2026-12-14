@@ -13,13 +13,13 @@ const reply = (data: object, status = 200) => NextResponse.json(data, { status, 
 async function authorized() { return Boolean(await verificarAdministrador()); }
 function failure(error: unknown) {
   console.error('CMS multimedia: fallo en operación', error instanceof Error ? error.name : 'Error');
-  return reply({ error: 'No se pudo acceder a la biblioteca. Verifica las variables CMS y el bucket privado de pruebas.' }, 503);
+  return reply({ error: 'No se pudo acceder a la biblioteca. Verifica las variables CMS y el bucket privado del entorno.' }, 503);
 }
 export async function GET(request: Request) {
   try {
     if (!(await authorized())) return reply({ error: 'No autorizado.' }, 401);
     if (localEnabled()) return await localGet(request);
-    if (!cloudAllowed(request)) return reply({error:'Activa el modo cloud en localhost.'},403);
+    if (!cloudAllowed(request)) return reply({error:'CMS no disponible en este entorno.'},403);
     const { bucket } = cloudClient();
     const raw = Number(new URL(request.url).searchParams.get('page') || '0');
     const page = Number.isSafeInteger(raw) && raw >= 0 ? Math.min(raw, 10000) : 0;
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request) {
   if ((!localAllowed(request) && !cloudAllowed(request)) || !sameOrigin(request)) {
-    return reply({ error: 'El borrado solo está habilitado en desarrollo.' }, 403);
+    return reply({ error: 'El borrado no está habilitado en este entorno.' }, 403);
   }
   try {
     if (!(await authorized())) return reply({ error: 'No autorizado.' }, 401);

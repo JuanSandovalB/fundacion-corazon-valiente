@@ -58,7 +58,7 @@ export default function Multimedia() {
   }
   async function removeMedia(item: Media) {
     if (busy || deleting) return;
-    if (!window.confirm('¿Eliminar definitivamente "' + item.name + '" de la biblioteca de pruebas? Esta acción no se puede deshacer.')) return;
+    if (!window.confirm('¿Eliminar definitivamente "' + item.name + '" de la biblioteca de este entorno? Esta acción no se puede deshacer.')) return;
     setDeleting(item.id); setError(''); setNotice('');
     try {
       const res = await fetch('/api/cms/multimedia?id=' + encodeURIComponent(item.id), { method: 'DELETE' });
@@ -73,8 +73,8 @@ export default function Multimedia() {
   }
   const visible = items.filter(x => filter === 'all' || x.type.startsWith(filter));
   return <section className="cms-media">
-    <div className="cms-media-heading"><div><p className="cms-label">GESTIÓN DE CONTENIDOS · PRUEBAS</p><h1>Biblioteca multimedia</h1><p>Organiza las fotos y videos que darán vida a tu fundación.</p></div><FaImages aria-hidden="true" /></div>
-    <p className="cms-note">Biblioteca privada de pruebas. Solo los archivos seleccionados expresamente se muestran en la portada de pruebas. Sube solo material autorizado.</p>
+    <div className="cms-media-heading"><div><p className="cms-label">GESTIÓN DE CONTENIDOS</p><h1>Biblioteca multimedia</h1><p>Organiza las fotos y videos que darán vida a tu fundación.</p></div><FaImages aria-hidden="true" /></div>
+    <p className="cms-note">Biblioteca privada. Solo los archivos seleccionados expresamente se muestran en la portada de este entorno. En producción serán visibles en la web oficial. Sube solo material autorizado.</p>
     <div className="cms-upload"><FaCloudUploadAlt aria-hidden="true" /><h2>Añadir fotografías y videos</h2><p>JPG, PNG, WEBP, MP4 y WEBM · hasta 50 MB por archivo</p><label className="cms-file-label">Seleccionar archivos<input type="file" multiple disabled={busy || !!deleting} accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" onChange={e => { setFiles(Array.from(e.target.files || [])); e.target.value = ''; }} /></label>{files.length > 0 && <p>{files.length} archivo(s) seleccionado(s)</p>}<button type="button" disabled={busy || !!deleting || !files.length || loading} onClick={() => void upload()}>{busy ? 'Cargando…' : 'Subir archivos'}</button></div>
     {error && <p role="alert" className="cms-error">{error}</p>}{notice && <p role="status" className="cms-note">{notice}</p>}
     <div className="cms-toolbar"><h2>Archivos de la biblioteca</h2><label>Filtrar esta página <select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">Todos</option><option value="image/">Fotos</option><option value="video/">Videos</option></select></label><button type="button" onClick={() => void load()} disabled={loading || busy || !!deleting}>Actualizar</button></div>
