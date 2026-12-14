@@ -89,7 +89,18 @@ export default async function Home() {
               Fundación Corazón Valiente
             </span>
 
-            <h1>{portadaText.title}{" "}<span>{portadaText.highlight}</span></h1>
+           <h1
+  className={
+    portadaText.title.length +
+    portadaText.highlight.length > 75
+      ? "cv-title-long"
+      : "cv-title-short"
+  }
+>
+  {portadaText.title}
+  {" "}
+  <span>{portadaText.highlight}</span>
+</h1>
 
             <p>{portadaText.description}</p>
 
@@ -816,9 +827,23 @@ export default async function Home() {
               Comparte tu tiempo, conocimientos y talento para construir
               oportunidades junto a nuestras comunidades.
             </p>
-<figure className="cv-volunteer-photo">
-  <Image src="/images/voluntarios.jpg" alt="Voluntariado de Fundación Corazón Valiente" width={640} height={480} sizes="(max-width: 800px) 100vw, 42vw" />
-  <figcaption>Voluntariado de la Fundación Corazón Valiente.</figcaption>
+<figure className="cv-volunteer-video">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    aria-label="Video institucional de Fundación Corazón Valiente"
+  >
+    <source
+  src="/videos/voluntariado.mp4"
+  type="video/mp4"
+/>
+    Tu navegador no puede reproducir este video.
+  </video>
+
+  <figcaption>
+    Conoce nuestra labor y sé parte del cambio.
+  </figcaption>
 </figure>
           </div>
 

@@ -339,3 +339,87 @@ body:has(.admin-layout) .whatsapp-float {display:none;}
   .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .cv-local-carousel .cv-next { top: 23%; }
   .fcv-redesign.fcv-editorial .hero .hero-secondary-actions { width: auto; }
 }
+/* CV V5 - Tipografia adaptable de portada */
+
+.fcv-redesign.fcv-editorial .hero .hero-content h1,
+.fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content h1 {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  max-width: 760px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin-bottom: 22px;
+}
+
+.fcv-redesign.fcv-editorial .hero .hero-content h1.cv-title-long {
+  font-size: clamp(32px, 3.4vw, 46px);
+  max-width: 720px;
+}
+
+.fcv-redesign.fcv-editorial .hero .hero-content h1 span {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.88em;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin-top: 12px;
+  color: #fff;
+}
+
+.fcv-redesign.fcv-editorial .hero .hero-content > p {
+  font-weight: 400;
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+/* Adaptacion para celulares */
+
+@media (max-width: 800px) {
+  .fcv-redesign.fcv-editorial .hero .hero-content h1,
+  .fcv-redesign.fcv-editorial .hero .hero-grid:has(.cv-local-carousel video) .hero-content h1 {
+    font-size: clamp(28px, 6.5vw, 38px);
+    line-height: 1.15;
+  }
+
+  .fcv-redesign.fcv-editorial .hero .hero-content h1.cv-title-long {
+    font-size: clamp(25px, 6vw, 32px);
+  }
+
+  .fcv-redesign.fcv-editorial .hero .hero-content h1 span {
+    margin-top: 10px;
+  }
+}
+/* VIDEO INSTITUCIONAL - VOLUNTARIADO */
+
+.cv-volunteer-video {
+  margin: 28px 0 0;
+  width: 100%;
+}
+
+.cv-volunteer-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #171717;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cv-volunteer-video figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #69636a;
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  .cv-volunteer-video {
+    margin: 20px 0 24px;
+  }
+}
